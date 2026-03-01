@@ -1,0 +1,36 @@
+package Arrays;
+import java.util.*;
+public class SecondLargestElementInArrayWithoutSorting {
+	
+	
+	public static void main(String[] args) {
+		
+		int[] arr= {1,8,5,9,4,6};
+		int second=0;
+		
+		Arrays.sort(arr);
+//		 int largest=arr[arr.length-1];  //6
+//		
+//		for(int i=arr.length-2;i>=0;i--) {
+//			
+//			
+//			if(arr[i]!=largest) {
+//				second=arr[i];        //4
+//				break;
+//			}
+		
+		int smallest=arr[0];
+		int second=0;
+		
+		for(int i=1;i<arr.length;i++) {
+			if(arr[i]!=smallest) {
+				second=arr[i];
+			}
+			
+			
+		}
+//		System.out.println(second);
+		System.out.println(second);
+	}
+
+}

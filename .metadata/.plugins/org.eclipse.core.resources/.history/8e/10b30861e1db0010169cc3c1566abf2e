@@ -1,0 +1,233 @@
+//package main;
+//
+//import java.util.Scanner;
+//
+//import dao.OrderDAO;
+//import dao.ProductDAO;
+//import service.ProductService;
+//import service.UserService;
+//
+//public class App {
+//
+//    public static void main(String[] args) {
+//
+//        Scanner sc = new Scanner(System.in);
+//
+//        UserService userService = new UserService();
+//        
+//        ProductService productService = new ProductService();
+//        
+//        ProductDAO productDAO = new ProductDAO();
+//        
+//        OrderDAO orderDAO = new OrderDAO();
+//
+//        int userId = -1;
+//
+//        while (true) {
+//
+//            // ===== NOT LOGGED IN =====
+//            if (userId == -1) {
+//
+//                System.out.println("1. Register");
+//                System.out.println("2. Login");
+//                System.out.println("3. Exit");
+//                System.out.print("Choose: ");
+//
+//                int choice = sc.nextInt();
+//                sc.nextLine(); // clear buffer
+//
+//                if (choice == 1) {
+//
+//                    System.out.print("Name: ");
+//                    String name = sc.nextLine();
+//
+//                    System.out.print("Email: ");
+//                    String email = sc.nextLine();
+//
+//                    System.out.print("Password: ");
+//                    String password = sc.nextLine();
+//
+//                    userService.register(name, email, password);
+//
+//                } else if (choice == 2) {
+//
+//                    System.out.print("Email: ");
+//                    String email = sc.nextLine();
+//
+//                    System.out.print("Password: ");
+//                    String password = sc.nextLine();
+//
+//                    userId = userService.login(email, password);
+//
+//                    if (userId == -1) {
+//                        System.out.println(" Login failed");
+//                    } else {
+//                        System.out.println(" Login successful");
+//                    }
+//
+//                } else {
+//                    break;
+//                }
+//            }
+//
+//            // ===== LOGGED IN =====
+//            else {
+//
+//                System.out.println("1. Add Product");
+//                System.out.println("2. View Products");
+//                System.out.println("3. Update Product");
+//                System.out.println("4. Bulk Upload Products");
+//                System.out.println("5. Order History");
+//                System.out.println("6. Logout");
+//                System.out.print("Choose: ");
+//
+//                int choice = sc.nextInt();
+//                sc.nextLine();
+//
+//                switch (choice) {
+//
+//                    case 1:
+//                        System.out.print("Name: ");
+//                        String name = sc.nextLine();
+//
+//                        System.out.print("Price: ");
+//                        double price = sc.nextDouble();
+//
+//                        System.out.print("Stock: ");
+//                        int stock = sc.nextInt();
+//
+//                        productService.addProduct(name, price, stock);
+//                        break;
+//
+//                    case 2:
+//                        productService.viewProducts(1, 5);
+//                        break;
+//
+//                    case 3:
+//                        System.out.print("Product ID: ");
+//                        int id = sc.nextInt();
+//
+//                        System.out.print("New Price: ");
+//                        double newPrice = sc.nextDouble();
+//
+//                        System.out.print("New Stock: ");
+//                        int newStock = sc.nextInt();
+//
+//                        productService.updateProduct(id, newPrice, newStock);
+//                        break;
+//
+//                    case 4:
+//                        productDAO.bulkUpload("product_bulk_upload.csv");
+//                        break;
+//
+//                    case 5:
+//                        orderDAO.orderHistory(userId, 1, 5);
+//                        break;
+//
+//                    case 6:
+//                        userId = -1;
+//                        System.out.println(" Logged out");
+//                        break;
+//                }
+//            }
+//        }
+//
+//        
+//        System.out.println(" Application closed");
+//    }
+//}
+
+
+
+
+package main;
+
+//package main;
+//
+//import java.util.Scanner;
+//
+//import dao.OrderDAO;
+//import dao.ProductDAO;
+//import service.ProductService;
+//import service.UserService;
+
+import java.util.Scanner;
+import service.*;
+import dao.ProductDAO;
+import dao.OrderDAO;
+
+public class App {
+	
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        UserService userService = new UserService();
+        ProductService productService = new ProductService();
+        OrderService orderService = new OrderService(); // Manages the ArrayList Cart
+        OrderDAO orderDAO = new OrderDAO(); // For History and Transactions
+        
+        int userId = -1;
+
+        while (true) { 
+            if (userId == -1) {
+                System.out.println("\n1. Register 2. Login 3. Exit");
+                int ch = sc.nextInt(); sc.nextLine();
+                if (ch == 1) {
+                    System.out.print("Name: "); String n = sc.nextLine();
+                    System.out.print("Email: "); String e = sc.nextLine();
+                    System.out.print("Password: "); String p = sc.nextLine();
+                    userService.register(n, e, p); 
+                } else if (ch == 2) {
+                    System.out.print("Email: "); String e = sc.nextLine();
+                    System.out.print("Password: "); String p = sc.nextLine();
+                    userId = userService.login(e, p);
+                    if (userId == -1) System.out.println("Login failed!");
+                } else break;
+            } else {
+                // LOGGED IN MENU
+                System.out.println("\n--- E-Commerce Menu ---");
+                System.out.println("1. View Products");
+                System.out.println("2. Add to Cart");
+                System.out.println("3. View/Modify Cart");
+                System.out.println("4. Checkout (Place Order)");
+                System.out.println("5. Order History");
+                System.out.println("6. Logout");
+                System.out.print("Choice: ");
+                int ch = sc.nextInt(); sc.nextLine();
+
+                switch (ch) {
+                    case 1:
+                        productService.viewProducts(1, 10); 
+                        break;
+                    case 2:
+                        System.out.print("Enter Product ID to add: ");
+                        int pid = sc.nextInt();
+                        System.out.print("Enter Quantity: ");
+                        int qty = sc.nextInt();
+                        // We pass the details to the service to store in ArrayList
+                        // Note: In a full app, you'd fetch name/price from ProductDAO here
+                        orderService.addToCart(pid, "Product Item", 500.0, qty); 
+                        break;
+                    case 3:
+                        orderService.viewCart(); 
+                        break;
+                    case 4:
+                        // This calls the Transactional logic in OrderDAO
+                        orderService.processCheckout(userId); 
+                        break;
+                    case 5:
+                        System.out.print("Enter page number: ");
+                        int page = sc.nextInt();
+                        orderDAO.orderHistory(userId, page, 5); 
+                        break;
+                    case 6:
+                        userId = -1; // Logout [cite: 236, 373]
+                        System.out.println("Logged out successfully.");
+                        break;
+                    default:
+                        System.out.println("Invalid choice!");
+                }
+            }
+        }
+        sc.close(); 
+    }
+}

@@ -1,0 +1,38 @@
+package com.amazon.profile.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.amazon.profile.controller.ProfileController;
+import com.amazon.profile.entity.ProfileEntity;
+import com.amazon.profile.repository.ProfileRepository;
+import com.amazon.profile.request.ProfileRequest;
+
+@Service
+public class ProfileService {
+	
+	
+
+	
+	
+	@Autowired
+	ProfileRepository profileRepository;
+	
+
+	public int createProfile(ProfileRequest profileRequest) {
+		
+		System.out.println("ProfileService.createProfile():::: "+profileRequest.getMobile());
+		
+		
+		
+		ProfileEntity profileEntity=new ProfileEntity();
+		
+		profileEntity.setEmail(profileRequest.getEmail());
+		profileEntity.setPhone(profileRequest.getMobile());
+		
+		
+		Integer response=profileRepository.saveProfile(profileEntity);
+		return response;
+	}
+
+}

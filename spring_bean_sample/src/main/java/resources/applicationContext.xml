@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+   
+   
+   
+   
+   <bean id="acc1" class="com.kodewala.pojo.Account">
+   <property name="firstName" value="Abhishekh"/>
+   
+   <property name="lastName" value="kumar"/>
+   <property name="age" value="22"/>
+   </bean>
+
+</beans>

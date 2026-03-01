@@ -1,0 +1,24 @@
+package com.product.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.product.entity.ProductEntity;
+import com.product.repository.ProductRepository;
+
+@Service
+public class ProductService {
+	
+	@Autowired
+	ProductRepository productRepository;
+	
+	public ProductEntity searchProduct(String name) {
+		
+		System.out.println("ProductService.searchProduct() FETCHING FROM DATABASES");
+		
+		return productRepository.findByName(name).orElseThrow(()-> new RuntimeException("Product NOT FOUND"));
+		
+		
+	}
+
+}

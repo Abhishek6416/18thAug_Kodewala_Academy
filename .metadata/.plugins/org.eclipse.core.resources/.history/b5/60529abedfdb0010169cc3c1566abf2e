@@ -1,0 +1,138 @@
+package main;
+
+import java.util.Scanner;
+
+import dao.OrderDAO;
+import dao.ProductDAO;
+import service.ProductService;
+import service.UserService;
+
+public class App {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        UserService userService = new UserService();
+        
+        ProductService productService = new ProductService();
+        
+        ProductDAO productDAO = new ProductDAO();
+        
+        OrderDAO orderDAO = new OrderDAO();
+
+        int userId = -1;
+
+        while (true) {
+
+            // ===== NOT LOGGED IN =====
+            if (userId == -1) {
+
+                System.out.println("1. Register");
+                System.out.println("2. Login");
+                System.out.println("3. Exit");
+                System.out.print("Choose: ");
+
+                int choice = sc.nextInt();
+                sc.nextLine(); // clear buffer
+
+                if (choice == 1) {
+
+                    System.out.print("Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Email: ");
+                    String email = sc.nextLine();
+
+                    System.out.print("Password: ");
+                    String password = sc.nextLine();
+
+                    userService.register(name, email, password);
+
+                } else if (choice == 2) {
+
+                    System.out.print("Email: ");
+                    String email = sc.nextLine();
+
+                    System.out.print("Password: ");
+                    String password = sc.nextLine();
+
+                    userId = userService.login(email, password);
+
+                    if (userId == -1) {
+                        System.out.println(" Login failed");
+                    } else {
+                        System.out.println(" Login successful");
+                    }
+
+                } else {
+                    break;
+                }
+            }
+
+            // ===== LOGGED IN =====
+            else {
+
+                System.out.println("1. Add Product");
+                System.out.println("2. View Products");
+                System.out.println("3. Update Product");
+                System.out.println("4. Bulk Upload Products");
+                System.out.println("5. Order History");
+                System.out.println("6. Logout");
+                System.out.print("Choose: ");
+
+                int choice = sc.nextInt();
+                sc.nextLine();
+
+                switch (choice) {
+
+                    case 1:
+                        System.out.print("Name: ");
+                        String name = sc.nextLine();
+
+                        System.out.print("Price: ");
+                        double price = sc.nextDouble();
+
+                        System.out.print("Stock: ");
+                        int stock = sc.nextInt();
+
+                        productService.addProduct(name, price, stock);
+                        break;
+
+                    case 2:
+                        productService.viewProducts(1, 5);
+                        break;
+
+                    case 3:
+                        System.out.print("Product ID: ");
+                        int id = sc.nextInt();
+
+                        System.out.print("New Price: ");
+                        double newPrice = sc.nextDouble();
+
+                        System.out.print("New Stock: ");
+                        int newStock = sc.nextInt();
+
+                        productService.updateProduct(id, newPrice, newStock);
+                        break;
+
+                    case 4:
+                        productDAO.bulkUpload("product_bulk_upload.csv");
+                        break;
+
+                    case 5:
+                        orderDAO.orderHistory(userId, 1, 5);
+                        break;
+
+                    case 6:
+                        userId = -1;
+                        System.out.println(" Logged out");
+                        break;
+                }
+            }
+        }
+
+        
+        System.out.println(" Application closed");
+    }
+}

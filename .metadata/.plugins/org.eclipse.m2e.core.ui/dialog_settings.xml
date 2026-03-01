@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectWizardLocationPage">
+		<list key="location">
+			<item value="C:\Users\abhis\eclipse-workspace\flipkart-user-registration\src\main\java\com\flipkart\user\controller\UserController.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\amazon-user-generation\src\main\java\com\amazon\user\controller\UserController.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\amazon-profile\src\main\java\com\amazon\profile\controller\exception\AmazonExceptionHandler.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\amazon-profile\src\main\java\com\amazon\profile\service\ProfileService.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\path-variable\pom.xml"/>
+			<item value="C:\Users\abhis\eclipse-workspace\rapido-signup\pom.xml"/>
+			<item value="C:\Users\abhis\eclipse-workspace\uber-signup\src\main\webapp\index.jsp"/>
+			<item value="C:\Users\abhis\eclipse-workspace\spring_mvc_sample\src\main\resources\com\kodewala\login\controller\LoginController.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\DI_using_spring\src\main\java\com\kodewala\App.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\spring_qualifiers\src\main\java\com\kodewala\service\AccManagement.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\sample_AnnotationBeanCreation1\src\main\java\com\kodewala\springconfig\SpringConfig.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\sample_AnnotationBeanCreation\src\main\java\com\kodewala\springAccess\UserService.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\sample_beancreation_withJava\src\main\java\com\kodewala\App.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\spring_java_bean_creation\src\main\java\com\kodewala\spring_java_bean_creation\App.java"/>
+			<item value="C:\Users\abhis\eclipse-workspace\OOPs\src\com\kodewala\oops\abstraction\dp\PDF.java"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArchetypePage">
+		<item key="catalog" value="internal"/>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="Maven2ProjectWizardArchifactPage">
+		<list key="package">
+			<item value="com.logging"/>
+			<item value="com.mamaearth"/>
+			<item value="com.oyo"/>
+			<item value="com.instamart"/>
+			<item value="com.flipkart"/>
+			<item value="com.amazon"/>
+			<item value="com.kodewala.ola"/>
+			<item value="com.kodewala.pathvariable2"/>
+			<item value="com.kodewala.pathvariable"/>
+			<item value="com.kodewala.pathvars"/>
+			<item value="com.kodewala.zaalima"/>
+			<item value="com.kodewala.uber"/>
+			<item value="com.kodewala.rapido"/>
+			<item value="com.kodewala.sample"/>
+			<item value="com.kodewala"/>
+		</list>
+		<list key="groupId">
+			<item value="com.logging"/>
+			<item value="com.mamaearth"/>
+			<item value="com.oyo"/>
+			<item value="com.instamart"/>
+			<item value="com.flipkart"/>
+			<item value="com.amazon"/>
+			<item value="com.kodewala.ola"/>
+			<item value="com.kodewala.pathvariable2"/>
+			<item value="com.kodewala.pathvariable"/>
+			<item value="com.kodewala.pathvars"/>
+			<item value="com.kodewala.zaalima"/>
+			<item value="com.kodewala.uber"/>
+			<item value="com.kodewala.rapido"/>
+			<item value="com.kodewala.sample"/>
+			<item value="com.kodewala.spring"/>
+		</list>
+		<list key="artifactId">
+			<item value="Logging-for-Java"/>
+			<item value="mamaearth-rest-api"/>
+			<item value="oyo-user-registration"/>
+			<item value="instamart-user-registration"/>
+			<item value="flipkart-user-registration"/>
+			<item value="amazon-user-generation"/>
+			<item value="Flipkart-profile"/>
+			<item value="amazon-profile"/>
+			<item value="ola-signup"/>
+			<item value="path-variable2"/>
+			<item value="path-variable"/>
+			<item value="zaalima-signup"/>
+			<item value="uber-signup"/>
+			<item value="rapido-signup"/>
+			<item value="spring-web-mvc"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArtifactPage">
+		<list key="groupId">
+		</list>
+		<list key="name">
+		</list>
+		<list key="artifactId">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+		<list key="ciManagementUrl">
+		</list>
+		<list key="ciManagementSystem">
+		</list>
+		<list key="issueManagementSystem">
+		</list>
+		<list key="issueManagementUrl">
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>

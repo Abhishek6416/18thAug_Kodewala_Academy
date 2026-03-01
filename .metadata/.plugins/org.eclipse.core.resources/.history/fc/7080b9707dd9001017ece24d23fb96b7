@@ -1,0 +1,15 @@
+package com.kodewala.oops.polymorphism;
+
+public class PaymentProcessor {
+	
+	
+	
+	
+	public void processPayment(CoreBanking coreBanking) {
+		
+		coreBanking.doFundTransfer();
+		
+		
+	}
+
+}
